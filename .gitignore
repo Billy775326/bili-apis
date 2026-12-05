@@ -1,4 +1,4 @@
-﻿.local/
+.local/
 node_modules/
 *.apk
 *.xapk
@@ -10,3 +10,10 @@ node_modules/
 .env
 .env.*
 *.log
+
+# Language example build outputs
+examples/languages/**/bin/
+examples/languages/**/obj/
+examples/languages/**/target/
+examples/languages/**/__pycache__/
+*.class

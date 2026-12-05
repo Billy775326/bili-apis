@@ -76,6 +76,7 @@ node examples/pc-read.mjs
 
 ## 文档与示例
 
+- [Python、Go、Java、C# 调用示例](docs/pc/languages/README.md)：原生 HTTP 最小示例、运行环境及 WBI 客户端复用。
 - [完整接口索引](docs/pc/README.md)：每项包含用途、请求参数、调用示例、返回字段和验证状态。
 - [按场景使用](docs/pc/usage.md)：热门视频到详情、搜索、评论下一页、空间和直播。
 - [客户端配置与错误处理](docs/pc/client.md)：会话、超时、WBI、失败和调用入口。

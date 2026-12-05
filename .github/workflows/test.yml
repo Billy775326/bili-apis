@@ -13,3 +13,40 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: node --test tests/*.test.mjs
       - run: node scripts/check-public-data.mjs
+  language-examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Check Python synthetic responses
+        run: node scripts/check-language-examples.mjs python -- python examples/languages/python/popular.py
+      - name: Build and check Go
+        run: |
+          go build -o "$RUNNER_TEMP/popular-go" examples/languages/go/popular.go
+          node scripts/check-language-examples.mjs go -- "$RUNNER_TEMP/popular-go"
+      - name: Build and check Java
+        run: |
+          curl --fail --location --proto '=https' -o "$RUNNER_TEMP/gson.jar" https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar
+          mkdir -p "$RUNNER_TEMP/java"
+          javac --release 17 -cp "$RUNNER_TEMP/gson.jar" -d "$RUNNER_TEMP/java" examples/languages/java/Popular.java
+          node scripts/check-language-examples.mjs java -- java -cp "$RUNNER_TEMP/java:$RUNNER_TEMP/gson.jar" Popular
+      - name: Build and check CSharp
+        run: |
+          dotnet build examples/languages/csharp/Popular.csproj -o "$RUNNER_TEMP/csharp"
+          node scripts/check-language-examples.mjs csharp -- dotnet "$RUNNER_TEMP/csharp/Popular.dll"
