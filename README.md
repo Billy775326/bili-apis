@@ -1,6 +1,8 @@
 # Bilibili APIs
 
-Bilibili 网页接口与 Android 安装包接口研究项目。网页提供按功能组织的接口说明、Node.js 客户端及验证记录；Google Play 与官方 Android 安装包分别保存静态接口、参数模型与来源证据。
+想在脚本中读取公开视频信息，可以从 [PC 网页接口](docs/pc/README.md) 和 [Node.js 读取示例](examples/pc-read.mjs) 开始。要比较不同 Android 发行版，请先在 [Android 目录](docs/android/README.md) 选定包名和版本。
+
+网页目录记录请求与验证结果。Android 目录记录安装包中的静态线索、参数模型和出处。判断某个接口能否直接使用时，请查看对应版本的验证记录。
 
 ## 选择接口范围
 
