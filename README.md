@@ -1,6 +1,6 @@
 # Bilibili APIs
 
-想在脚本中读取公开视频信息，可以从 [PC 网页接口](docs/pc/README.md) 和 [Node.js 读取示例](examples/pc-read.mjs) 开始。要比较不同 Android 发行版，请先在 [Android 目录](docs/android/README.md) 选定包名和版本。
+想在脚本中读取公开视频信息，可以从 [网页接口](docs/pc/README.md) 和 [Node.js 读取示例](examples/pc-read.mjs) 开始。要比较不同 Android 发行版，请先在 [Android 目录](docs/android/README.md) 选定包名和版本。
 
 网页目录记录请求与验证结果。Android 目录记录安装包中的静态线索、参数模型和出处。判断某个接口能否直接使用时，请查看对应版本的验证记录。
 
@@ -14,7 +14,7 @@
 
 [按包名、渠道和版本查看全部目录](docs/android/README.md)。以下客户端与在线验证说明属于网页范围，APK 声明的静态提取状态在各自文档中单列。
 
-当前封装 **39 个 网页 只读别名**；匿名快照 **33 个地址**通过相关匿名 HTTP 字段用例。网页观察目录共 82 组方法与 URL，包含这些读取地址；不能将所有观察都算作可调用接口。
+当前封装 **39 个网页只读别名**；匿名快照 **33 个地址**通过相关匿名 HTTP 字段用例。网页观察目录共 82 组方法与 URL，包含这些读取地址；不能将所有观察都算作可调用接口。
 
 登录态固定目录覆盖 **82 组方法/URL**：65 组字段通过，3 组仅 Protobuf 结构通过，其余状态单列。[按功能查看全量矩阵](docs/pc/full-validation.md) · [受控写操作及清理](docs/pc/write-validation.md) · [直接 HTTP 上传](docs/pc/direct-upload.md)
 
